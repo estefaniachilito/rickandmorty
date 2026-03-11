@@ -1,0 +1,113 @@
+<div class="page">
+  <header class="header">
+    <div>
+      <h1>Rick and Morty Characters</h1>
+      <p>Lista de personajes consumiendo la API pública.</p>
+    </div>
+
+    <div class="controls">
+      <label class="field">
+        <span>Buscar por nombre</span>
+        <input
+          type="search"
+          [formControl]="nameControl"
+          placeholder="Ej: rick"
+          autocomplete="off"
+        />
+      </label>
+
+      <label class="field">
+        <span>Estado</span>
+        <select [formControl]="statusControl">
+          <option *ngFor="let opt of statusOptions; trackBy: trackByValue" [value]="opt.value">
+            {{ opt.label }}
+          </option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <ng-container *ngIf="state$ | async as state">
+    <div *ngIf="state.kind === 'loading'" class="notice" role="status">Cargando…</div>
+
+    <div *ngIf="state.kind === 'error'" class="notice error" role="alert">
+      {{ state.message }}
+    </div>
+
+    <div *ngIf="state.kind === 'empty'" class="notice">
+      No hay resultados para tu búsqueda.
+    </div>
+
+    <ng-container *ngIf="state.kind === 'success'">
+      <div class="meta">
+        <span>{{ state.count }} personajes encontrados</span>
+        <span class="dot">•</span>
+        <span>Página {{ state.page }} de {{ state.pages }}</span>
+      </div>
+
+      <section class="grid" aria-label="Listado de personajes">
+        <article class="card" *ngFor="let c of state.characters; trackBy: trackById">
+          <img class="avatar" [src]="c.image" [alt]="c.name" loading="lazy" />
+          <div class="body">
+            <h2 class="name">{{ c.name }}</h2>
+            <dl class="details">
+              <div>
+                <dt>Estado</dt>
+                <dd>
+                  <span class="badge" [attr.data-status]="c.status">
+                    {{ c.status }}
+                  </span>
+                </dd>
+              </div>
+              <div>
+                <dt>Especie</dt>
+                <dd>{{ c.species }}</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+      </section>
+
+      <nav class="pager" aria-label="Paginación">
+        <button
+          type="button"
+          class="pager-btn"
+          [disabled]="state.page === 1"
+          (click)="goToPage(1, state.pages)"
+        >
+          « Primera
+        </button>
+        <button
+          type="button"
+          class="pager-btn"
+          [disabled]="state.page === 1"
+          (click)="goToPage(state.page - 1, state.pages)"
+        >
+          ‹ Anterior
+        </button>
+
+        <div class="pager-info">
+          <span class="pager-pill">Página {{ state.page }} / {{ state.pages }}</span>
+        </div>
+
+        <button
+          type="button"
+          class="pager-btn"
+          [disabled]="state.page === state.pages"
+          (click)="goToPage(state.page + 1, state.pages)"
+        >
+          Siguiente ›
+        </button>
+        <button
+          type="button"
+          class="pager-btn"
+          [disabled]="state.page === state.pages"
+          (click)="goToPage(state.pages, state.pages)"
+        >
+          Última »
+        </button>
+      </nav>
+    </ng-container>
+  </ng-container>
+</div>
+

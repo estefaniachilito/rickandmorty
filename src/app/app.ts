@@ -1,11 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { CharacterPageComponent } from './character-page/character-page.component';
 
 @Component({
   selector: 'app-root',
-  imports: [],
+  imports: [CharacterPageComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App {
-  protected readonly title = signal('rick-morty');
 }

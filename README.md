@@ -1,59 +1,58 @@
-# RickMorty
+# Rick and Morty (Angular) — HU-01
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.1.
+Aplicación Angular que consume la API pública de Rick and Morty y muestra personajes en **tarjetas (cards)** con **imagen, nombre, estado y especie**, incluyendo **estado de carga** (“Cargando…”) y mejoras extra (**búsqueda por nombre** y **filtro por estado**).
 
-## Development server
+## Endpoint
 
-To start a local development server, run:
+- `https://rickandmortyapi.com/api/character`
+- Búsqueda por nombre: `https://rickandmortyapi.com/api/character/?name=rick`
+- Filtro por estado: `https://rickandmortyapi.com/api/character/?status=alive`
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Cómo ejecutar
 
 ```bash
-ng generate component component-name
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Luego abre `http://localhost:4200/`.
+
+## Estructura relevante (buenas prácticas)
+
+- **Servicio HTTP (obligatorio)**: `src/app/services/character.service.ts`
+- **Modelos/Interfaces**: `src/app/models/character.model.ts`
+- **Componente de visualización**: `src/app/character-page/character-page.component.*`
+- **Configuración HttpClient**: `src/app/app.config.ts` (usa `provideHttpClient()`)
+
+## Funcionalidades implementadas
+
+- **Consumo de API** con `HttpClient`.
+- **Render dinámico** con `*ngFor` e interpolación `{{ }}`.
+- **Cards** por personaje con **imagen, nombre, estado, especie**.
+- **Estado de carga**: se muestra “Cargando…” al consultar.
+- **Extra**: búsqueda por nombre (parámetro `name`) y filtro por estado (`status`).
+
+## Evidencia (captura de pantalla)
+
+1. Ejecuta el proyecto (`npm start`).
+2. Abre `http://localhost:4200/`.
+3. Toma una captura y guárdala, por ejemplo, como `docs/screenshot.png`.
+
+## Publicación en GitHub (pasos)
+
+Desde la carpeta del proyecto (`rick-morty`):
 
 ```bash
-ng generate --help
+git status
+git add .
+git commit -m "HU-01: listar personajes de Rick and Morty"
 ```
 
-## Building
-
-To build the project run:
+En GitHub, crea un repositorio nuevo y luego:
 
 ```bash
-ng build
+git remote add origin <URL-del-repo>
+git branch -M main
+git push -u origin main
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
