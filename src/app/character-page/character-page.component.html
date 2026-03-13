@@ -1,17 +1,16 @@
 <div class="page">
   <header class="header">
     <div>
-      <h1>Rick and Morty Characters</h1>
-      <p>Lista de personajes consumiendo la API pública.</p>
+      <h1>Rick and Morty characters</h1>
     </div>
 
     <div class="controls">
       <label class="field">
-        <span>Buscar por nombre</span>
+        <span>Buscar personaje</span>
         <input
           type="search"
           [formControl]="nameControl"
-          placeholder="Ej: rick"
+          placeholder="Escriba el nombre"
           autocomplete="off"
         />
       </label>
@@ -28,14 +27,14 @@
   </header>
 
   <ng-container *ngIf="state$ | async as state">
-    <div *ngIf="state.kind === 'loading'" class="notice" role="status">Cargando…</div>
+    <div *ngIf="state.kind === 'loading'" class="notice" role="status">Cargando</div>
 
     <div *ngIf="state.kind === 'error'" class="notice error" role="alert">
       {{ state.message }}
     </div>
 
     <div *ngIf="state.kind === 'empty'" class="notice">
-      No hay resultados para tu búsqueda.
+      No hay resultados.
     </div>
 
     <ng-container *ngIf="state.kind === 'success'">
@@ -110,4 +109,3 @@
     </ng-container>
   </ng-container>
 </div>
-
